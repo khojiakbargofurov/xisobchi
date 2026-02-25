@@ -1,106 +1,203 @@
 const tg = window.Telegram.WebApp;
 tg.expand();
 
-const API_BASE = ""; // Uses the same host as the web app
+// Ensure proper background color in Telegram
+tg.setBackgroundColor('#0d1117');
+tg.setHeaderColor('#0d1117');
 
-// Initialize with user data
+const API_BASE = "";
+
+// Icons mapping based on categories
+const categoryIcons = {
+    'ovqat': { icon: 'ph-hamburger', color: '#f59e0b', bg: 'rgba(245, 158, 11, 0.15)' },
+    'transport': { icon: 'ph-car', color: '#3b82f6', bg: 'rgba(59, 130, 246, 0.15)' },
+    'bozor': { icon: 'ph-shopping-cart', color: '#10b981', bg: 'rgba(16, 185, 129, 0.15)' },
+    'kommunal': { icon: 'ph-house-line', color: '#8b5cf6', bg: 'rgba(139, 92, 246, 0.15)' },
+    'aloqa': { icon: 'ph-phone', color: '#ec4899', bg: 'rgba(236, 72, 153, 0.15)' },
+    'ko\'ngilochar': { icon: 'ph-game-controller', color: '#ef4444', bg: 'rgba(239, 68, 68, 0.15)' },
+    'daromad': { icon: 'ph-money', color: '#3fb950', bg: 'rgba(63, 185, 80, 0.15)' },
+    'kirim': { icon: 'ph-money', color: '#3fb950', bg: 'rgba(63, 185, 80, 0.15)' },
+    'default': { icon: 'ph-receipt', color: '#94a3b8', bg: 'rgba(148, 163, 184, 0.15)' }
+};
+
+const chartColors = ['#58a6ff', '#3fb950', '#f59e0b', '#f85149', '#8b5cf6', '#ec4899'];
+
+// Initialize user
 const user = tg.initDataUnsafe?.user;
 if (user) {
     document.getElementById('user-name').textContent = `Salom, ${user.first_name}!`;
 }
 
-async function loadDashboard() {
-    const userId = user?.id || 12345; // Fallback for testing
+// Set today's date
+const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+document.getElementById('current-date').textContent = new Date().toLocaleDateString('uz-UZ', options);
 
-    // In a real scenario, API_BASE would be the public URL
-    // For local dev, we might use the relative path if served from same origin
+// Number animation function
+function animateValue(obj, start, end, duration, prefix = '', suffix = '') {
+    let startTimestamp = null;
+    const step = (timestamp) => {
+        if (!startTimestamp) startTimestamp = timestamp;
+        const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+        // easeOutQuart
+        const ease = 1 - Math.pow(1 - progress, 4);
+        const current = Math.floor(progress * (end - start) + start);
+        obj.innerHTML = `${prefix}${current.toLocaleString()}${suffix}`;
+        if (progress < 1) {
+            window.requestAnimationFrame(step);
+        } else {
+            // Final exact value to avoid rounding issues
+            obj.innerHTML = `${prefix}${end.toLocaleString()}${suffix}`;
+        }
+    };
+    window.requestAnimationFrame(step);
+}
+
+async function loadDashboard() {
+    const userId = user?.id || 12345;
+
     try {
         const response = await fetch(`${API_BASE}/api/dashboard/${userId}`);
         const data = await response.json();
 
-        // Update values
-        document.getElementById('balance').textContent = `${data.balance.toLocaleString()} so'm`;
-        document.getElementById('total-income').textContent = `+${data.total_income.toLocaleString()}`;
-        document.getElementById('total-expense').textContent = `-${data.total_expense.toLocaleString()}`;
+        // Animate numbers
+        animateValue(document.getElementById('balance'), 0, data.balance, 1500, '', ' <span class="currency">so\'m</span>');
+        animateValue(document.getElementById('total-income'), 0, data.total_income, 1000, '+');
+        animateValue(document.getElementById('total-expense'), 0, data.total_expense, 1000, '-');
 
-        // Render Chart
+        // Render Chart & set center text
+        animateValue(document.getElementById('chart-total'), 0, data.total_expense, 1000);
         renderChart(data.categories);
 
         // Render Transactions
         renderTransactions(data.recent);
     } catch (e) {
         console.error("Failed to load dashboard data:", e);
-        // Show mock data for demonstration if API fails
         renderMockData();
     }
 }
 
+let myChart = null;
+
 function renderChart(categories) {
     const ctx = document.getElementById('expenseChart').getContext('2d');
 
+    if (myChart) myChart.destroy();
+
     if (categories.length === 0) {
-        ctx.font = '14px Inter';
-        ctx.fillStyle = '#94a3b8';
-        ctx.textAlign = 'center';
-        ctx.fillText('Hali ma\'lumotlar yo\'q', 125, 125);
+        document.getElementById('chart-total').textContent = '0';
         return;
     }
 
-    new Chart(ctx, {
+    // Sort categories by amount descending
+    categories.sort((a, b) => b.amount - a.amount);
+
+    // Create gradient for each slice if desired, or use solid colors
+    const backgroundColors = categories.map((c, i) => {
+        const catKey = c.name.toLowerCase();
+        let color = chartColors[i % chartColors.length];
+        if (categoryIcons[catKey]) color = categoryIcons[catKey].color;
+
+        // Return solid color for simplicity and cleanliness
+        return color;
+    });
+
+    myChart = new Chart(ctx, {
         type: 'doughnut',
         data: {
             labels: categories.map(c => c.name),
             datasets: [{
                 data: categories.map(c => c.amount),
-                backgroundColor: [
-                    '#6366f1', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6', '#ec4899'
-                ],
-                borderWidth: 0
+                backgroundColor: backgroundColors,
+                borderWidth: 2,
+                borderColor: '#161b22', // Match card bg
+                hoverOffset: 4
             }]
         },
         options: {
             plugins: {
                 legend: {
-                    position: 'bottom',
-                    labels: { color: '#94a3b8', font: { family: 'Inter' } }
+                    display: false // Hide default legend, looks cleaner
+                },
+                tooltip: {
+                    backgroundColor: 'rgba(13, 17, 23, 0.9)',
+                    titleFont: { family: 'Outfit', size: 13 },
+                    bodyFont: { family: 'Outfit', size: 14, weight: 'bold' },
+                    padding: 12,
+                    cornerRadius: 12,
+                    displayColors: true,
+                    callbacks: {
+                        label: function (context) {
+                            return ` ${context.raw.toLocaleString()} so'm`;
+                        }
+                    }
                 }
             },
-            cutout: '70%',
+            cutout: '75%',
             responsive: true,
-            maintainAspectRatio: false
+            maintainAspectRatio: false,
+            animation: {
+                animateScale: true,
+                animateRotate: true,
+                duration: 1500,
+                easing: 'easeOutQuart'
+            }
         }
     });
 }
 
 function renderTransactions(transactions) {
     const list = document.getElementById('transactions-list');
-    if (transactions.length === 0) return;
+
+    if (transactions.length === 0) {
+        list.innerHTML = `
+            <div class="empty-state">
+                <i class="ph ph-receipt"></i>
+                <p>Hali amallar yo'q</p>
+            </div>
+        `;
+        return;
+    }
 
     list.innerHTML = '';
-    transactions.forEach(t => {
+
+    transactions.forEach((t, i) => {
         const item = document.createElement('div');
         item.className = 'transaction-item';
+        // Stagger animation
+        item.style.animation = `slideUp 0.4s ease forwards ${i * 0.1}s`;
+        item.style.opacity = '0';
 
         const isIncome = t.type === 'income';
-        const colorClass = isIncome ? 'income' : 'expense';
+        const colorClass = isIncome ? 'income' : '';
         const symbol = isIncome ? '+' : '-';
 
+        const catKey = t.category.toLowerCase();
+        const iconData = categoryIcons[catKey] || categoryIcons['default'];
+
+        const dateStr = new Date(t.timestamp).toLocaleDateString('uz-UZ', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+
         item.innerHTML = `
+            <div class="t-icon-wrapper" style="background: ${iconData.bg}; color: ${iconData.color}">
+                <i class="ph ${iconData.icon}"></i>
+            </div>
             <div class="t-info">
                 <span class="t-name">${t.category}</span>
-                <span class="t-date">${new Date(t.timestamp).toLocaleDateString()}</span>
+                <span class="t-desc">${t.description ? t.description.replace(/^\d+[\s\$€]+/, '') : 'Qayd'}</span>
             </div>
-            <span class="value ${colorClass}">${symbol}${t.amount.toLocaleString()}</span>
+            <div class="t-amount">
+                <span class="value ${colorClass}">${symbol}${t.amount.toLocaleString()}</span>
+                <span class="t-date">${dateStr}</span>
+            </div>
         `;
         list.appendChild(item);
     });
 }
 
 function renderMockData() {
-    // Just for the preview to look good
-    document.getElementById('balance').textContent = "1,250,000 so'm";
-    document.getElementById('total-income').textContent = "+2,000,000";
-    document.getElementById('total-expense').textContent = "-750,000";
+    animateValue(document.getElementById('balance'), 0, 1250000, 1500, '', ' <span class="currency">so\'m</span>');
+    animateValue(document.getElementById('total-income'), 0, 2000000, 1000, '+');
+    animateValue(document.getElementById('total-expense'), 0, 750000, 1000, '-');
+    animateValue(document.getElementById('chart-total'), 0, 750000, 1000);
 
     renderChart([
         { name: 'Ovqat', amount: 300000 },
@@ -110,10 +207,14 @@ function renderMockData() {
     ]);
 
     renderTransactions([
-        { category: 'Kirim', type: 'income', amount: 2000000, timestamp: new Date().toISOString() },
-        { category: 'Ovqat', type: 'expense', amount: 45000, timestamp: new Date().toISOString() },
-        { category: 'Taksi', type: 'expense', amount: 12000, timestamp: new Date().toISOString() }
+        { category: 'Daromad', type: 'income', amount: 2000000, timestamp: new Date().toISOString(), description: "Oylik" },
+        { category: 'Ovqat', type: 'expense', amount: 45000, timestamp: new Date(Date.now() - 3600000).toISOString(), description: "20000 Osh" },
+        { category: 'Transport', type: 'expense', amount: 12000, timestamp: new Date(Date.now() - 7200000).toISOString(), description: "12000 Yandex" },
+        { category: 'Bozor', type: 'expense', amount: 150000, timestamp: new Date(Date.now() - 86400000).toISOString(), description: "Go'sht va sabzavotlar" }
     ]);
 }
 
-loadDashboard();
+// Start loading
+setTimeout(() => {
+    loadDashboard();
+}, 100); // Small delay to allow CSS to render first

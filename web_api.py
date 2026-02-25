@@ -71,4 +71,5 @@ async def get_health_report(user_id: int, lang: str = "uz"):
 app.mount("/", StaticFiles(directory="webapp", html=True), name="webapp")
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=8000)
+    port = int(os.getenv("PORT", 8000))
+    uvicorn.run(app, host="0.0.0.0", port=port)

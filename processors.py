@@ -2,30 +2,35 @@ import re
 
 # Predfined categories relevant to Uzbekistan
 CATEGORIES = {
-    "ovqat": ["ovqat", "restoran", "kafe", "oshxona", "food", "lunch", "dinner", "tushlik", "non"],
-    "transport": ["taksi", "benzin", "avtobus", "metro", "yandex", "taxi", "fuel", "metan", "propan"],
-    "bozor": ["bozor", "meva", "sabzavot", "market", "korzinka", "havas", "grocery", "do'kon", "magazin"],
-    "kommunal": ["svet", "gaz", "suv", "musor", "kvartplata", "utilities", "o'zsuv", "o'ztrans", "maishiy"],
-    "aloqa": ["paynet", "beeline", "ucell", "uzmobile", "mobiuz", "internet", "aloqa", "megabayt"],
-    "ko'ngilochar": ["kino", "teatr", "bog'", "park", "entertainment", "game", "o'yin"],
-    "daromad": ["oylik", "kirim", "maosh", "oldim", "keldi", "daromad", "bonus", "salary", "income"],
-    "boshqa": []
+    "ovqat": ["ovqat", "restoran", "kafe", "oshxona", "food", "lunch", "dinner", "tushlik", "non", "osh", "somsa", "shashlik", "choyxona", "еда", "ресторан", "кафе", "обед", "ужин", "завтрак"],
+    "transport": ["taksi", "benzin", "avtobus", "metro", "yandex", "taxi", "fuel", "metan", "propan", "zapravka", "ekap", "такси", "бензин", "автобус", "метро", "заправка"],
+    "bozor": ["bozor", "meva", "sabzavot", "market", "korzinka", "havas", "grocery", "do'kon", "magazin", "supermarket", "makro", "baraka", "рынок", "магазин", "фрукты", "овощи"],
+    "kommunal": ["svet", "gaz", "suv", "musor", "kvartplata", "utilities", "o'zsuv", "o'ztrans", "maishiy", "kredit", "svetga", "gazga", "suvga", "коммуналка", "свет", "газ", "вода"],
+    "aloqa": ["paynet", "beeline", "ucell", "uzmobile", "mobiuz", "internet", "aloqa", "megabayt", "tarif", "simkarta", "интернет", "связь", "билайн"],
+    "ko'ngilochar": ["kino", "teatr", "bog'", "park", "entertainment", "game", "o'yin", "playstation", "kino", "кино", "театр", "парк", "игра"],
+    "daromad": ["oylik", "kirim", "maosh", "oldim", "keldi", "daromad", "bonus", "salary", "income", "tushum", "award", "приход", "доход", "зарплата", "получил", "пришло"],
 }
 
-INCOME_KEYWORDS = ["oylik", "kirim", "maosh", "oldim", "keldi", "daromad", "bonus", "salary", "income", "tushum", "приход", "доход", "зарплата", "получил", "пришло"]
-INCOME_KEYWORDS = ["oylik", "kirim", "maosh", "oldim", "keldi", "daromad", "bonus", "salary", "income", "tushum", "приход", "доход", "зарплата", "получил", "пришло"]
+INCOME_KEYWORDS = CATEGORIES["daromad"]
 
 def parse_transaction(text: str):
     """
-    Parses strings like "10000 non", "10$ lunch", "20 euro taksi", "salary 500$"
-    Returns (amount, category, currency, type, is_debt, person)
+    Parses strings like "10 000 non", "10$ lunch", "20 euro taksi", "salary 500$"
+    Returns (amount, category, currency, trans_type)
     """
     text_lower = text.lower()
     
+    # Clean up formatted numbers like 1.000.000 or 1 000 000
+    # We look for a pattern that might be a price before stripping spaces
+    # Example: "1 000 000 non" -> "1000000 non"
+    clean_text = re.sub(r'(\d)\s+(\d)', r'\1\2', text_lower)
+    clean_text = re.sub(r'(\d),(\d{3})', r'\1\2', clean_text)
+    clean_text = re.sub(r'(\d)\.(\d{3})', r'\1\2', clean_text)
+    
     # Extract numbers
-    numbers = re.findall(r'\d+', text)
+    numbers = re.findall(r'\d+(?:\.\d+)?', clean_text)
     if not numbers:
-        return None, None, None, None, False, None
+        return None, None, None, None
     
     amount = float(numbers[0])
     

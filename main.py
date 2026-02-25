@@ -23,6 +23,7 @@ from advice import generate_health_summary, generate_dashboard, get_saving_tips
 from scheduler import setup_scheduler
 from currency import convert_to_uzs
 from strings import get_str
+from voice_processor import transcribe_voice
 
 load_dotenv()
 
@@ -162,18 +163,54 @@ async def error_handler(event: types.ErrorEvent):
     logger.exception(f"Update: {event.update}\nException: {event.exception}")
     try:
         if event.update.message:
-            await event.update.message.answer("⚠️ Xatolik yuz berdi. Iltimos, keyinroq urinib ko'ring." if get_user_language(event.update.message.from_user.id) == "uz" else "⚠️ Произошла ошибка. Пожалуйста, попробуйте позже.")
+            lang = get_user_language(event.update.message.from_user.id) or "uz"
+            await event.update.message.answer(get_str("error_occurred", lang))
     except:
         pass
 
-@dp.message(F.text)
-async def handle_transaction(message: types.Message):
+@dp.message(F.voice)
+async def handle_voice(message: types.Message):
     user_id = message.from_user.id
     lang = get_user_language(user_id) or "uz"
     
-    amount, category, currency, trans_type = parse_transaction(message.text)
+    # Download voice file
+    voice = message.voice
+    file_info = await bot.get_file(voice.file_id)
+    file_path = f"voices/{voice.file_id}.ogg"
+    os.makedirs("voices", exist_ok=True)
+    
+    await bot.download_file(file_info.file_path, file_path)
+    
+    # Notify user that transcription is in progress
+    status_msg = await message.answer(get_str("processing_voice", lang))
+    
+    # Transcribe
+    text = transcribe_voice(file_path)
+    
+    # Cleanup file
+    if os.path.exists(file_path):
+        os.remove(file_path)
+    
+    if not text:
+        await status_msg.edit_text(get_str("voice_error", lang))
+        return
+    
+    await status_msg.edit_text(f"🎤: *{text}*", parse_mode="Markdown")
+    # Process transcribed text as a normal message
+    await process_text_transaction(message, text, user_id, lang)
+
+@dp.message(F.text)
+async def handle_text(message: types.Message):
+    user_id = message.from_user.id
+    lang = get_user_language(user_id) or "uz"
+    await process_text_transaction(message, message.text, user_id, lang)
+
+async def process_text_transaction(message: types.Message, text: str, user_id: int, lang: str):
+    amount, category, currency, trans_type = parse_transaction(text)
     
     if amount is None:
+        if not message.voice: # Only reply with "not understood" if it was original text, not voice
+            await message.answer(get_str("not_understood", lang))
         return 
     
     # Conversion
@@ -184,7 +221,16 @@ async def handle_transaction(message: types.Message):
     
     if trans_type == "income":
         add_transaction(user_id, 'income', amount_uzs, 'daromad', message.text)
-        await message.answer(get_str("saved_income", lang, amount=amount_uzs))
+        resp = get_str("saved_income_detailed", lang,
+                       amount=amount,
+                       currency=currency,
+                       description=message.text,
+                       date=datetime.now().strftime("%d.%m.%Y"))
+        
+        if currency != "UZS":
+            resp += get_str("converted", lang, currency=currency, rate=rate)
+            
+        await message.answer(resp)
     else:
         # It's an expense
         add_transaction(user_id, 'expense', amount_uzs, category, message.text)

@@ -8,3 +8,5 @@ fastapi
 uvicorn
 gunicorn
 aiogram-sqlite-storage
+ffmpeg-python
+torch --index-url https://download.pytorch.org/whl/cpu
