@@ -16,7 +16,7 @@ import logging.handlers
 from database import (
     init_db, add_user, get_user_language, update_user_language,
     update_user_phone, update_user_name, add_transaction, get_balance,
-    set_limit
+    set_limit, clear_user_data
 )
 from processors import parse_transaction
 from advice import generate_health_summary, generate_dashboard, get_saving_tips
@@ -69,7 +69,9 @@ def get_main_menu(lang="uz"):
 
 @dp.message(Command("start"))
 async def send_welcome(message: types.Message, state: FSMContext):
-    add_user(message.from_user.id)
+    user_id = message.from_user.id
+    clear_user_data(user_id) # Reset data as requested: "doim yangi kirganda hamma malumoti 0 bolsin"
+    add_user(user_id)
     buttons = [
         [KeyboardButton(text=get_str("lang_uz_btn")), KeyboardButton(text=get_str("lang_ru_btn"))]
     ]

@@ -75,6 +75,18 @@ def add_user(user_id):
     except Exception as e:
         logger.error(f"Error adding user {user_id}: {e}")
 
+def clear_user_data(user_id):
+    """Resets all transactions and limits for a user."""
+    try:
+        with get_db_conn() as conn:
+            cursor = conn.cursor()
+            cursor.execute('DELETE FROM transactions WHERE user_id = ?', (user_id,))
+            cursor.execute('DELETE FROM limits WHERE user_id = ?', (user_id,))
+            conn.commit()
+            logger.info(f"Data reset for user {user_id}")
+    except Exception as e:
+        logger.error(f"Error clearing data for user {user_id}: {e}")
+
 def update_user_language(user_id, language):
     try:
         with get_db_conn() as conn:

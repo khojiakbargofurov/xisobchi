@@ -22,3 +22,43 @@ INFO:aiogram.event:Update id=463313422 is handled. Duration 588 ms by bot id=878
 2026-02-25 21:30:56,789 - __main__ - INFO - Bot is starting...
 2026-02-25 21:30:56,789 - aiogram.dispatcher - INFO - Start polling
 2026-02-25 21:30:57,346 - aiogram.dispatcher - INFO - Run polling for bot @xisobchirobbitbot id=8781296321 - 'Xisobchi bot'
+2026-02-25 21:40:20,687 - aiogram.event - INFO - Update id=463313423 is handled. Duration 574 ms by bot id=8781296321
+2026-02-25 21:40:22,901 - aiogram.event - INFO - Update id=463313424 is handled. Duration 192 ms by bot id=8781296321
+2026-02-25 21:40:24,235 - aiogram.event - INFO - Update id=463313425 is handled. Duration 290 ms by bot id=8781296321
+2026-02-25 21:40:25,740 - aiogram.event - INFO - Update id=463313426 is handled. Duration 215 ms by bot id=8781296321
+2026-02-25 21:40:46,912 - aiogram.event - INFO - Update id=463313427 is handled. Duration 163 ms by bot id=8781296321
+2026-02-25 21:40:49,239 - aiogram.event - INFO - Update id=463313428 is handled. Duration 273 ms by bot id=8781296321
+2026-02-25 21:40:53,203 - aiogram.event - INFO - Update id=463313429 is handled. Duration 272 ms by bot id=8781296321
+2026-02-25 21:40:59,448 - aiogram.event - INFO - Update id=463313430 is handled. Duration 1155 ms by bot id=8781296321
+2026-02-25 21:41:01,790 - aiogram.event - INFO - Update id=463313431 is handled. Duration 163 ms by bot id=8781296321
+2026-02-25 21:41:03,896 - aiogram.event - INFO - Update id=463313432 is handled. Duration 241 ms by bot id=8781296321
+2026-02-25 21:41:08,946 - aiogram.event - INFO - Update id=463313433 is handled. Duration 216 ms by bot id=8781296321
+2026-02-25 21:41:13,280 - aiogram.event - INFO - Update id=463313434 is handled. Duration 177 ms by bot id=8781296321
+2026-02-25 21:43:51,152 - aiogram.dispatcher - WARNING - Received SIGTERM signal
+2026-02-25 21:43:51,153 - aiogram.dispatcher - INFO - Polling stopped for bot @xisobchirobbitbot id=8781296321 - 'Xisobchi bot'
+2026-02-25 21:43:51,154 - aiogram.dispatcher - INFO - Polling stopped
+2026-02-25 21:43:54,377 - apscheduler.scheduler - INFO - Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-02-25 21:43:54,379 - apscheduler.scheduler - INFO - Added job "send_daily_notification" to job store "default"
+2026-02-25 21:43:54,379 - apscheduler.scheduler - INFO - Scheduler started
+2026-02-25 21:43:54,379 - __main__ - INFO - Bot is starting...
+2026-02-25 21:43:54,379 - aiogram.dispatcher - INFO - Start polling
+2026-02-25 21:43:54,984 - aiogram.dispatcher - INFO - Run polling for bot @xisobchirobbitbot id=8781296321 - 'Xisobchi bot'
+2026-02-25 21:44:23,104 - aiogram.event - INFO - Update id=463313435 is handled. Duration 624 ms by bot id=8781296321
+2026-02-25 21:44:25,096 - aiogram.event - INFO - Update id=463313436 is handled. Duration 163 ms by bot id=8781296321
+2026-02-25 21:44:55,555 - aiogram.event - INFO - Update id=463313437 is handled. Duration 179 ms by bot id=8781296321
+2026-02-25 21:45:04,613 - database - INFO - Data reset for user 8158002704
+2026-02-25 21:45:04,814 - aiogram.event - INFO - Update id=463313438 is handled. Duration 204 ms by bot id=8781296321
+2026-02-25 21:45:07,587 - aiogram.event - INFO - Update id=463313439 is handled. Duration 196 ms by bot id=8781296321
+2026-02-25 21:45:10,528 - aiogram.event - INFO - Update id=463313440 is handled. Duration 176 ms by bot id=8781296321
+2026-02-25 21:45:14,454 - aiogram.event - INFO - Update id=463313441 is handled. Duration 339 ms by bot id=8781296321
+2026-02-25 21:45:16,383 - aiogram.event - INFO - Update id=463313442 is handled. Duration 243 ms by bot id=8781296321
+2026-02-25 21:45:18,807 - aiogram.event - INFO - Update id=463313443 is handled. Duration 248 ms by bot id=8781296321
+2026-02-25 21:45:20,736 - aiogram.event - INFO - Update id=463313444 is handled. Duration 167 ms by bot id=8781296321
+2026-02-25 21:45:22,060 - aiogram.event - INFO - Update id=463313445 is handled. Duration 194 ms by bot id=8781296321
+2026-02-25 21:49:27,207 - aiogram.event - INFO - Update id=463313446 is handled. Duration 174 ms by bot id=8781296321
+2026-02-25 21:49:33,356 - database - INFO - Data reset for user 8158002704
+2026-02-25 21:49:33,564 - aiogram.event - INFO - Update id=463313447 is handled. Duration 209 ms by bot id=8781296321
+2026-02-25 21:49:36,295 - aiogram.event - INFO - Update id=463313448 is handled. Duration 213 ms by bot id=8781296321
+2026-02-25 21:49:39,604 - aiogram.event - INFO - Update id=463313449 is handled. Duration 216 ms by bot id=8781296321
+2026-02-25 21:49:43,436 - aiogram.event - INFO - Update id=463313450 is handled. Duration 460 ms by bot id=8781296321
+2026-02-25 21:49:46,410 - aiogram.event - INFO - Update id=463313451 is handled. Duration 190 ms by bot id=8781296321
