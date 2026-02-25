@@ -7,3 +7,18 @@ INFO:root:Bot is starting...
 INFO:aiogram.dispatcher:Start polling
 INFO:aiogram.dispatcher:Run polling for bot @xisobchirobbitbot id=8781296321 - 'Xisobchi bot'
 INFO:aiogram.event:Update id=463313422 is handled. Duration 588 ms by bot id=8781296321
+2026-02-25 21:30:42,335 - apscheduler.scheduler - INFO - Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-02-25 21:30:42,337 - apscheduler.scheduler - INFO - Added job "send_daily_notification" to job store "default"
+2026-02-25 21:30:42,337 - apscheduler.scheduler - INFO - Scheduler started
+2026-02-25 21:30:42,337 - __main__ - INFO - Bot is starting...
+2026-02-25 21:30:42,337 - aiogram.dispatcher - INFO - Start polling
+2026-02-25 21:30:44,214 - aiogram.dispatcher - INFO - Run polling for bot @xisobchirobbitbot id=8781296321 - 'Xisobchi bot'
+2026-02-25 21:30:51,393 - aiogram.dispatcher - WARNING - Received SIGTERM signal
+2026-02-25 21:30:51,393 - aiogram.dispatcher - INFO - Polling stopped for bot @xisobchirobbitbot id=8781296321 - 'Xisobchi bot'
+2026-02-25 21:30:51,394 - aiogram.dispatcher - INFO - Polling stopped
+2026-02-25 21:30:56,788 - apscheduler.scheduler - INFO - Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-02-25 21:30:56,788 - apscheduler.scheduler - INFO - Added job "send_daily_notification" to job store "default"
+2026-02-25 21:30:56,789 - apscheduler.scheduler - INFO - Scheduler started
+2026-02-25 21:30:56,789 - __main__ - INFO - Bot is starting...
+2026-02-25 21:30:56,789 - aiogram.dispatcher - INFO - Start polling
+2026-02-25 21:30:57,346 - aiogram.dispatcher - INFO - Run polling for bot @xisobchirobbitbot id=8781296321 - 'Xisobchi bot'

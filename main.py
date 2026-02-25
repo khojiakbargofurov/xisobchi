@@ -9,7 +9,9 @@ from aiogram.types import ReplyKeyboardMarkup, KeyboardButton, ReplyKeyboardRemo
 from aiogram.fsm.context import FSMContext
 from aiogram.fsm.state import State, StatesGroup
 from aiogram.fsm.storage.memory import MemoryStorage
+from aiogram_sqlite_storage.sqlitestore import SQLStorage
 from dotenv import load_dotenv
+import logging.handlers
 
 from database import (
     init_db, add_user, get_user_language, update_user_language,
@@ -24,14 +26,29 @@ from strings import get_str
 
 load_dotenv()
 
-API_TOKEN = os.getenv("BOT_TOKEN", "8781296321:AAFfXtg36F1ZeA_HpfUJt1gFNPQdwvo5Ojg")
-
 # Configure logging
-logging.basicConfig(level=logging.INFO)
+LOG_LEVEL = os.getenv("LOG_LEVEL", "INFO")
+logging.basicConfig(
+    level=getattr(logging, LOG_LEVEL),
+    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
+    handlers=[
+        logging.StreamHandler(),
+        logging.handlers.RotatingFileHandler("bot_log.txt", maxBytes=5*1024*1024, backupCount=2)
+    ]
+)
+logger = logging.getLogger(__name__)
 
 # Initialize bot and dispatcher
+# BOT_TOKEN should be in .env
+API_TOKEN = os.getenv("BOT_TOKEN")
+if not API_TOKEN:
+    logger.error("BOT_TOKEN not found in environment variables!")
+    exit(1)
+
 bot = Bot(token=API_TOKEN)
-dp = Dispatcher(storage=MemoryStorage())
+# Use SQLite for FSM storage to survive restarts
+storage = SQLStorage("fsm_state.db")
+dp = Dispatcher(storage=storage)
 
 class Registration(StatesGroup):
     waiting_for_language = State()
@@ -138,6 +155,15 @@ async def show_help(message: types.Message):
     lang = get_user_language(message.from_user.id) or "uz"
     await message.answer(get_str("help_text", lang), parse_mode="Markdown")
 
+@dp.errors()
+async def error_handler(event: types.ErrorEvent):
+    logger.exception(f"Update: {event.update}\nException: {event.exception}")
+    try:
+        if event.update.message:
+            await event.update.message.answer("⚠️ Xatolik yuz berdi. Iltimos, keyinroq urinib ko'ring." if get_user_language(event.update.message.from_user.id) == "uz" else "⚠️ Произошла ошибка. Пожалуйста, попробуйте позже.")
+    except:
+        pass
+
 @dp.message(F.text)
 async def handle_transaction(message: types.Message):
     user_id = message.from_user.id
@@ -178,7 +204,7 @@ async def handle_transaction(message: types.Message):
 async def main():
     init_db()
     setup_scheduler(bot)
-    logging.info("Bot is starting...")
+    logger.info("Bot is starting...")
     await dp.start_polling(bot)
 
 if __name__ == "__main__":

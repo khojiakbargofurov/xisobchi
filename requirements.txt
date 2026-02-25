@@ -6,3 +6,5 @@ openai-whisper
 pydantic
 fastapi
 uvicorn
+gunicorn
+aiogram-sqlite-storage
