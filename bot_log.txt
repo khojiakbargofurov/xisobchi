@@ -1,0 +1,9 @@
+/Users/khojiakbar/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+INFO:apscheduler.scheduler:Adding job tentatively -- it will be properly scheduled when the scheduler starts
+INFO:apscheduler.scheduler:Added job "send_daily_notification" to job store "default"
+INFO:apscheduler.scheduler:Scheduler started
+INFO:root:Bot is starting...
+INFO:aiogram.dispatcher:Start polling
+INFO:aiogram.dispatcher:Run polling for bot @xisobchirobbitbot id=8781296321 - 'Xisobchi bot'
+INFO:aiogram.event:Update id=463313422 is handled. Duration 588 ms by bot id=8781296321

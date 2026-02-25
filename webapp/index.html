@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hisobchi AI - Dashboard</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1 id="user-name">Salom!</h1>
+            <p class="subtitle">Sizning moliyaviy holatingiz</p>
+        </header>
+
+        <div class="balance-card glass">
+            <span class="label">Umumiy balans</span>
+            <h2 id="balance">0 so'm</h2>
+            <div class="stats-row">
+                <div class="stat-item">
+                    <span class="label">Kirim</span>
+                    <span id="total-income" class="value income">+0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="label">Chiqim</span>
+                    <span id="total-expense" class="value expense">-0</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="chart-section glass">
+            <h3>Xarajatlar tahlili</h3>
+            <div class="chart-container">
+                <canvas id="expenseChart"></canvas>
+            </div>
+        </div>
+
+        <div class="transactions-section glass">
+            <h3>Oxirgi amallar</h3>
+            <div id="transactions-list" class="transactions-list">
+                <!-- Transactions will be loaded here -->
+                <p class="empty-state">Hali amallar yo'q</p>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+aiogram
+apscheduler
+python-dotenv
+pytest
+openai-whisper
+pydantic
+fastapi
+uvicorn

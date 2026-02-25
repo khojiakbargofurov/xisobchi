@@ -1,0 +1,112 @@
+MESSAGES = {
+    "uz": {
+        "welcome": "👋 Salom, {name}! Men sizning O'zbekistondagi shaxsiy moliya yordamchingizman.\n\nHisob-kitobni boshlash uchun summani va nimaligini yozing (masalan, '10000 non').",
+        "choose_language": "🇺🇿: Tilni tanlang / 🇷🇺: Выберите язык:",
+        "detailed_welcome": "Xush kelibsiz! 👋\n\n📊 Hisobchi AI — bu shaxsiy moliyalaringizni avtomatik boshqaruvchi sun'iy intellekt.\n\n💡 Nimalar qila oladi?:\n💬 Sizni ovozingiz orqali tushunadi\n📊 Kirim va chiqimlaringizni tahlil qiladi\n🏷 Xarajatlaringizni toifalarga ajratadi \n✅ Moliyaviy intizomni shakllantirishga yordam beradi\n\n⏩ Davom etish uchun pastdagi tugma orqali telefon raqamingizni yuboring:",
+        "btn_send_phone": "📱 Telefon raqamini yuborish",
+        "phone_registered": "✅ Telefon raqamingiz muvaffaqiyatli ro'yxatdan o'tkazildi!",
+        "ask_name": "Ajoyib, tanishib olamiz, ismingiz nima?",
+        "welcome_final": "Xush kelibsiz, {name}! 🎉",
+        "lang_uz_btn": "O'zbekcha 🇺🇿",
+        "lang_ru_btn": "Русский 🇷🇺",
+        "main_menu": "Quyidagi tugmalar orqali hisobotlarni olishingiz mumkin:",
+        "btn_dashboard": "📈 Dashboard",
+        "btn_report": "📊 Hisobot",
+        "btn_limits": "⚙️ Limitlar",
+        "btn_balance": "💰 Balans",
+        "btn_help": "❓ Yordam",
+        "help_text": "📖 Yordam\n\n- Xarajat: `15000 non` yoki `20$ benzin`\n- Kirim: `oylik 5.000.000` yoki `100$ kirim` \n\n📊 Dashboard: Umumiy holat va limitlar.\n⚙️ Limitlar: Oylik xarajat cheklovlarini o'rnatish.",
+        "saved_expense": "✅ Xarajat saqlandi: {amount:,.0f} so'm ({category}) uchun.",
+        "saved_income": "💰 Kirim saqlandi: {amount:,.0f} so'm.",
+        "saved": "Xarajatingiz muvaffaqiyatli saqlandi! {amount:,.0f} {currency} {category_name} ({description}) uchun. ✅\n\nHisobotga qo’shildi ✅\n\nChiqim:\nSana: {date}\n\nSumma: {currency} {amount:,.0f}\nKategoriya: {category_icon} {category_name}\nIzoh: {description}",
+        "converted": "\n(Kurs: 1 {currency} = {rate:,.0f} so'm)",
+        "no_expenses": "Sizda hali birorta xarajat yoki kirim yo'q.",
+        "balance": "Balans",
+        "total_income": "Jami kirim",
+        "total_expense": "Jami chiqim",
+        "dashboard_title": "Dashboard",
+        "limits_title": "Oylik Limitlar",
+        "this_month": "Joriy oy",
+        "top_spending": "Asosiy xarajatlar",
+        "recent_ops": "Oxirgi amallar",
+        "summary_header": "📊 **Moliyaviy hisobot (oylik)**\n\n",
+        "summary_categories": "\n📂 **Asosiy xarajatlar**:\n",
+        "summary_status": "\n💡 **Holat**: ",
+        "summary_spent_high": "Xarajatlaringiz kirimingizdan ko'p! Tejashni maslahat beraman.",
+        "summary_spent_normal": "Sizda hammasi nazorat ostida. Shunday davom eting!",
+        "no_tips": "Siz hali birorta xarajatni yozmadingiz.",
+        "tip_default": "Xarajatlarni nazorat qilishda davom eting!",
+        "generic_tip_1": "Har doim xaridlar ro'yxatini tuzing.",
+        "generic_tip_2": "Kichik xarajatlar ham oy oxirida katta summaga aylanishi mumkin.",
+        "cultural_tips": {
+            "bozor": "Chorsu yoki Oloy kabi mahalliy bozorlarda xarid qilish supermarketlardan ko'ra arzonroq tushishi mumkin, ayniqsa savdolashsangiz.",
+            "ovqat": "Kafe xarajatlarini tejash uchun ko'proq uydan 'tushlik' olib kelishga harakat qiling.",
+            "kommunal": "Energiya tejovchi LED lampalardan foydalanish va hisoblagichlarni kuzatib borish kommunal to'lovlarni kamaytiradi.",
+            "transport": "Yaqin masofalarga Yandex taksi o'rniga metro yoki avtobusdan foydalanishni ko'rib chiqing.",
+            "aloqa": "Internet trafikni tejash uchun mobil operatoringizda 'cheksiz ijtimoiy tarmoqlar' paketlari bor-yo'qligini tekshiring."
+        },
+        "not_understood": "Tushuna olmadim. Masalan, '10000 non' yoki '10$ tushlik' deb yozib ko'ring.",
+        "voice_received": "🎤 Ovozli xabaringiz qabul dili! (Transkripsiya funksiyasi tez orada qo'shiladi). Hozircha xarajatni matn ko'rinishida yozib yuboring.",
+        "language_selected": "✅ Til tanlandi: O'zbek tili 🇺🇿"
+    },
+    "ru": {
+        "welcome": "👋 Привет, {name}! Я ваш финансовый помощник в Узбекистане.\n\nЧтобы начать учет, напишите сумму и на что потратили (например, '10000 хлеб').",
+        "choose_language": "🇺🇿: Tilni tanlang / 🇷🇺: Выберите язык:",
+        "detailed_welcome": "📊 **Hisobchi AI** — это искусственный интеллект, который автоматически управляет вашими финансами.\n\n💡 **Что он может?**:\n💬 Понимает вас по голосу\n📊 Анализирует доходы и расходы\n🏷 Разделяет ваши расходы по категориям\n✅ Помогает сформировать дисциплину\n\n⏩ Чтобы продолжить, отправьте свой номер телефона с помощью кнопки ниже:",
+        "btn_send_phone": "📱 Отправить номер телефона",
+        "phone_registered": "✅ Ваш номер телефона успешно зарегистрирован!",
+        "ask_name": "Отлично, давайте познакомимся, как вас зовут?",
+        "welcome_final": "Добро пожаловать, {name}! 🎉",
+        "lang_uz_btn": "O'zbekcha 🇺🇿",
+        "lang_ru_btn": "Русский 🇷🇺",
+        "main_menu": "Вы можете получить отчеты с помощью следующих кнопок:",
+        "btn_dashboard": "📈 Дашборд",
+        "btn_report": "📊 Отчет",
+        "btn_limits": "⚙️ Лимиты",
+        "btn_balance": "💰 Баланс",
+        "btn_help": "❓ Помощь",
+        "help_text": "📖 **Помощь**\n\n- **Расход**: `15000 хлеб` или `20$ бензин`\n- **Доход**: `зарплата 5.000.000` или `100$ доход` \n\n📊 **Дашборд**: Общее состояние и лимиты.\n⚙️ **Лимиты**: Установка месячных лимитов.",
+        "saved_expense": "✅ Расход сохранен: **{amount:,.0f} сум** на ({category}).",
+        "saved_income": "💰 Доход сохранен: **{amount:,.0f} сум**.",
+        "saved": "Ваш расход успешно сохранен! {amount:,.0f} {currency} за {category_name} ({description}). ✅\n\nДобавлено в отчет ✅\n\nРасход:\nДата: {date}\n\nСумма: {currency} {amount:,.0f}\nКатегория: {category_icon} {category_name}\nПримечание: {description}",
+        "converted": "\n(Курс: 1 {currency} = {rate:,.0f} сум)",
+        "no_expenses": "У вас пока нет расходов или доходов.",
+        "balance": "Баланс",
+        "total_income": "Всего доходов",
+        "total_expense": "Всего расходов",
+        "dashboard_title": "Дашборд",
+        "limits_title": "Месячные лимиты",
+        "this_month": "Текущий месяц",
+        "top_spending": "Основные расходы",
+        "recent_ops": "Последние операции",
+        "summary_header": "📊 **Финансовый отчет (месячный)**\n\n",
+        "summary_categories": "\n📂 **Основные расходы**:\n",
+        "summary_status": "\n💡 **Статус**: ",
+        "summary_spent_high": "Ваши расходы превышают доходы! Советую экономить.",
+        "summary_spent_normal": "У вас все под контролем. Лидер финансовой дисциплины!",
+        "no_tips": "Вы еще не записали ни одного расхода.",
+        "tip_default": "Продолжайте контролировать расходы!",
+        "generic_tip_1": "Всегда составляйте список покупок.",
+        "generic_tip_2": "Мелкие траты могут превратиться в крупную сумму к концу месяца.",
+        "cultural_tips": {
+            "bozor": "Не забывайте торговаться на местных рынках.",
+            "ovqat": "Обеды из дома экономят до 30% бюджета.",
+            "kommunal": "Использование энергосберегающих ламп экономит бюджет.",
+            "transport": "Пользуйтесь общественным транспортом для экономии.",
+            "aloqa": "Проверяйте пакеты мегабайтов."
+        },
+        "not_understood": "Я не понял. Например, попробуйте написать '10000 хлеб' или '10$ обед'.",
+        "voice_received": "🎤 Ваше голосовое сообщение получено! (Функция транскрипции будет добавлена скоро). А пока напишите сообщение текстом.",
+        "language_selected": "✅ Язык выбран: Русский 🇷🇺"
+    }
+}
+
+def get_str(key, lang="uz", **kwargs):
+    lang = lang if lang in MESSAGES else "uz"
+    text = MESSAGES[lang].get(key, MESSAGES["uz"].get(key, key))
+    if isinstance(text, dict):
+        return text
+    try:
+        return text.format(**kwargs)
+    except KeyError:
+        return text
