@@ -27,6 +27,11 @@ def parse_transaction(text: str):
     clean_text = re.sub(r'(\d),(\d{3})', r'\1\2', clean_text)
     clean_text = re.sub(r'(\d)\.(\d{3})', r'\1\2', clean_text)
     
+    # Handle text multipliers like "ming", "mln" (1.5 mln -> 1500000)
+    clean_text = re.sub(r'(\d+(?:\.\d+)?)\s*(ming|тысяч|т|k)\b', lambda m: str(float(m.group(1)) * 1000), clean_text)
+    clean_text = re.sub(r'(\d+(?:\.\d+)?)\s*(mln|million|миллион|млн|m)\b', lambda m: str(float(m.group(1)) * 1000000), clean_text)
+    clean_text = re.sub(r'(\d+(?:\.\d+)?)\s*(milliard|mlrd|миллиард|млрд|b)\b', lambda m: str(float(m.group(1)) * 1000000000), clean_text)
+    
     # Extract numbers
     numbers = re.findall(r'\d+(?:\.\d+)?', clean_text)
     if not numbers:

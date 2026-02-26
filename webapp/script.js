@@ -32,47 +32,65 @@ if (user) {
 const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
 document.getElementById('current-date').textContent = new Date().toLocaleDateString('uz-UZ', options);
 
-// Number animation function
+// Number animation function with overlap protection
+let activeAnimations = {};
 function animateValue(obj, start, end, duration, prefix = '', suffix = '') {
+    const id = obj.id;
+    if (activeAnimations[id]) cancelAnimationFrame(activeAnimations[id]);
+
     let startTimestamp = null;
     const step = (timestamp) => {
         if (!startTimestamp) startTimestamp = timestamp;
         const progress = Math.min((timestamp - startTimestamp) / duration, 1);
-        // easeOutQuart
         const ease = 1 - Math.pow(1 - progress, 4);
         const current = Math.floor(progress * (end - start) + start);
         obj.innerHTML = `${prefix}${current.toLocaleString()}${suffix}`;
         if (progress < 1) {
-            window.requestAnimationFrame(step);
+            activeAnimations[id] = window.requestAnimationFrame(step);
         } else {
-            // Final exact value to avoid rounding issues
             obj.innerHTML = `${prefix}${end.toLocaleString()}${suffix}`;
+            delete activeAnimations[id];
         }
     };
-    window.requestAnimationFrame(step);
+    activeAnimations[id] = window.requestAnimationFrame(step);
 }
 
-async function loadDashboard() {
+let lastDataHash = "";
+
+async function loadDashboard(isAutoRefresh = false) {
     const userId = user?.id || 12345;
 
     try {
-        const response = await fetch(`${API_BASE}/api/dashboard/${userId}`);
+        const response = await fetch(`${API_BASE}/api/dashboard/${userId}?t=${Date.now()}`);
         const data = await response.json();
 
+        // Create a simple hash to check if data actually changed
+        const currentHash = JSON.stringify(data);
+        if (isAutoRefresh && currentHash === lastDataHash) return;
+        lastDataHash = currentHash;
+
         // Animate numbers
-        animateValue(document.getElementById('balance'), 0, data.balance, 1500, '', ' <span class="currency">so\'m</span>');
-        animateValue(document.getElementById('total-income'), 0, data.total_income, 1000, '+');
-        animateValue(document.getElementById('total-expense'), 0, data.total_expense, 1000, '-');
+        const balanceObj = document.getElementById('balance');
+        const currentBalance = parseInt(balanceObj.textContent.replace(/[^\d]/g, '')) || 0;
+        animateValue(balanceObj, isAutoRefresh ? currentBalance : 0, data.balance, 1000, '', ' <span class="currency">so\'m</span>');
+
+        const incomeObj = document.getElementById('total-income');
+        const currentIncome = parseInt(incomeObj.textContent.replace(/[^\d]/g, '')) || 0;
+        animateValue(incomeObj, isAutoRefresh ? currentIncome : 0, data.total_income, 800, '+');
+
+        const expenseObj = document.getElementById('total-expense');
+        const currentExpense = parseInt(expenseObj.textContent.replace(/[^\d]/g, '')) || 0;
+        animateValue(expenseObj, isAutoRefresh ? currentExpense : 0, data.total_expense, 800, '-');
 
         // Render Chart & set center text
-        animateValue(document.getElementById('chart-total'), 0, data.total_expense, 1000);
+        animateValue(document.getElementById('chart-total'), isAutoRefresh ? parseInt(document.getElementById('chart-total').textContent.replace(/[^\d]/g, '')) || 0 : 0, data.total_expense, 800);
         renderChart(data.categories);
 
         // Render Transactions
         renderTransactions(data.recent);
     } catch (e) {
         console.error("Failed to load dashboard data:", e);
-        renderMockData();
+        if (!isAutoRefresh) renderMockData();
     }
 }
 

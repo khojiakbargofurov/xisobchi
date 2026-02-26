@@ -1,4 +1,5 @@
 from fastapi import FastAPI, HTTPException
+from fastapi.responses import JSONResponse
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from database import get_transactions, get_balance, get_limits
@@ -51,13 +52,16 @@ async def get_dashboard_data(user_id: int):
                 "description": desc
             })
             
-        return {
-            "balance": balance,
-            "total_income": total_income,
-            "total_expense": total_expense,
-            "categories": categories,
-            "recent": recent
-        }
+        return JSONResponse(
+            content={
+                "balance": balance,
+                "total_income": total_income,
+                "total_expense": total_expense,
+                "categories": categories,
+                "recent": recent
+            },
+            headers={"Cache-Control": "no-store, no-cache, must-revalidate, max-age=0"}
+        )
     except Exception as e:
         logger.error(f"Error fetching dashboard data for {user_id}: {e}")
         raise HTTPException(status_code=500, detail="Internal Server Error")

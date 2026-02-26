@@ -93,7 +93,7 @@ async def process_language_selection(message: types.Message, state: FSMContext):
     await message.answer(
         get_str("detailed_welcome", lang),
         reply_markup=keyboard,
-        parse_mode="Markdown"
+        parse_mode="HTML"
     )
     await state.set_state(Registration.waiting_for_phone)
 
@@ -156,7 +156,7 @@ async def process_limit(message: types.Message, state: FSMContext):
 @dp.message(F.text.in_(["❓ Yordam", "❓ Помощь"]))
 async def show_help(message: types.Message):
     lang = get_user_language(message.from_user.id) or "uz"
-    await message.answer(get_str("help_text", lang), parse_mode="Markdown")
+    await message.answer(get_str("help_text", lang), parse_mode="HTML")
 
 @dp.errors()
 async def error_handler(event: types.ErrorEvent):
