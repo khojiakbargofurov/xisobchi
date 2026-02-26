@@ -10,7 +10,7 @@ async def send_daily_notification(bot):
     for user_id in user_ids:
         try:
             lang = get_user_language(user_id) or "uz"
-            await bot.send_message(user_id, get_str("daily_notification", lang))
+            await bot.send_message(user_id, get_str("daily_notification", lang), parse_mode="HTML")
         except Exception as e:
             logging.error(f"Failed to send notification to {user_id}: {e}")
 

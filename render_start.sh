@@ -5,6 +5,9 @@
 # Render uses a Debian/Ubuntu-based image, ffmpeg is usually needed
 # In Render's build command, we should add: apt-get update && apt-get install -y ffmpeg
 
+# Pre-initialize DB so tables exist before workers start
+python -c "from database import init_db; init_db()"
+
 # Start the bot in the background
 python main.py &
 

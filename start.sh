@@ -1,6 +1,10 @@
 #!/bin/bash
 # Startup script for production using virtual environment
 
+# 0. Initialize Database
+echo "Initializing Database..."
+./.venv/bin/python3 -c "from database import init_db; init_db()"
+
 # 1. Start the Telegram Bot in the background
 echo "Starting Telegram Bot..."
 ./.venv/bin/python3 main.py &

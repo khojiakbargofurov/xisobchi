@@ -25,7 +25,7 @@ app.add_middleware(
 )
 
 @app.get("/api/dashboard/{user_id}")
-async def get_dashboard_data(user_id: int):
+def get_dashboard_data(user_id: int):
     try:
         balance = get_balance(user_id)
         monthly_incomes = get_transactions(user_id, type='income', period='monthly')
@@ -67,7 +67,7 @@ async def get_dashboard_data(user_id: int):
         raise HTTPException(status_code=500, detail="Internal Server Error")
 
 @app.get("/api/health/{user_id}")
-async def get_health_report(user_id: int, lang: str = "uz"):
+def get_health_report(user_id: int, lang: str = "uz"):
     report = generate_health_summary(user_id, lang)
     return {"report": report}
 

@@ -58,7 +58,9 @@ function animateValue(obj, start, end, duration, prefix = '', suffix = '') {
 let lastDataHash = "";
 
 async function loadDashboard(isAutoRefresh = false) {
-    const userId = user?.id || 12345;
+    const urlParams = new URLSearchParams(window.location.search);
+    const userIdParam = urlParams.get('user_id');
+    const userId = userIdParam || user?.id || 12345;
 
     try {
         const response = await fetch(`${API_BASE}/api/dashboard/${userId}?t=${Date.now()}`);

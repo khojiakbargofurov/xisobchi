@@ -14,6 +14,7 @@ MESSAGES = {
         "btn_report": "📊 Hisobot",
         "btn_limits": "⚙️ Limitlar",
         "btn_balance": "💰 Balans",
+        "btn_advice": "💡 Maslahat",
         "btn_help": "❓ Yordam",
         "help_text": "🌟 <b>Hisobchi AI — Sizning Moliyaviy Yo'riqchingiz</b>\n\nMen sizga pullaringiz qayerga ketayotganini tushunishga va tejashni o'rganishga yordam beraman. Quyida botning barcha imkoniyatlari keltirilgan:\n\n🚀 <b>Nimalar qila olaman?</b>\n1. <b>Xarajatlarni qayd etish</b>: Shunchaki <code>20000 non</code> deb yozing, men uni avtomatik 'Bozor' toifasiga joylayman.\n2. <b>Kirimni hisoblash</b>: <code>oylik 10 mln</code> deb yozing va balansingizni yangilang.\n3. <b>Valyuta konvertatsiyasi</b>: <code>50$ kiyim</code> deb yozsangiz, men uni Markaziy Bank kursi bo'yicha so'mga o'girib hisoblayman.\n4. <b>Oylik Limitlar</b>: Ma'lum bir toifa (masalan, 'Ovqat') uchun limit o'rnating va pulingiz tugab qolishidan oldin ogohlantirish oling.\n5. <b>Aqlli Hisobotlar</b>: Oylik xarajatlaringiz tahlili va tejash bo'yicha shaxsiy maslahatlar oling.\n\n📝 <b>Yozish namunalari:</b>\n• <code>15000 taksi</code> — (Transport toifasi)\n• <code>2000000 ijara</code> — (Boshqa toifasi)\n• <code>Salary 800$</code> — (Daromad toifasi)\n• <code>10 euro kofe</code> — (Ovqat toifasi)\n\n📊 <b>Men qanday yordam beraman?</b>\n- <b>Tejamkorlik</b>: Xarajatlaringizni toifalarga bo'lib ko'rsataman, shunda qaysi sohada ko'p pul sarflayotganingizni bilasiz.\n- <b>Nazorat</b>: Limitlar orqali ortiqcha sarf-xarajatning oldini olasiz.\n- <b>Osonlik</b>: Sizga murakkab jadvallar kerak emas — shunchaki matn yoki yaqin orada ovozli xabar yuboring!\n\n💡 <b>Eslatma</b>: /start buyrug'i barcha ma'lumotlarni o'chirib, hisobni noldan boshlaydi.",
         "saved_expense": "✅ Xarajat saqlandi: {amount:,.0f} so'm ({category}) uchun.",
@@ -51,7 +52,14 @@ MESSAGES = {
             "aloqa": "Internet trafikni tejash uchun mobil operatoringizda 'cheksiz ijtimoiy tarmoqlar' paketlari bor-yo'qligini tekshiring."
         },
         "voice_received": "🎤 Ovozli xabaringiz qabul dili! (Transkripsiya funksiyasi tez orada qo'shiladi). Hozircha xarajatni matn ko'rinishida yozib yuboring.",
-        "language_selected": "✅ Til tanlandi: O'zbek tili 🇺🇿"
+        "language_selected": "✅ Til tanlandi: O'zbek tili 🇺🇿",
+        "daily_notification": "🕰 <b>Xayrli tong!</b>\n\nBugun ham o'z xarajatlaringizni botga kiritib borishni unutmang. Kunlik hisob-kitob qilish kelajagingiz uchun moliya erkinligigacha bo'lgan eng muhim qadamdir! 🚀\n\nMasalan: <code>20000 non</code> yoki <code>15000 transport</code> deb istalgan paytda yozishingiz mumkin.",
+        "advice_header": "🤖 <b>Shaxsiy Moliyaviy Maslahat</b>\n\n",
+        "advice_no_data": "Hozircha yetarli ma'lumot yo'q. Maslahat olish uchun bir nechta kirim va chiqimlarni kiriting.",
+        "advice_bad": "🔴 <b>Ogohlantirish:</b> Sizning xarajatlaringiz ({expense:,.0f} so'm) daromadingizdan ({income:,.0f} so'm) oshib ketgan. Agar shunday davom etsa, qarzga kirib qolishingiz mumkin. Iltimos, {top_cat} xarajatlarini (jami {top_amt:,.0f} so'm) qisqartirishga harakat qiling.",
+        "advice_good": "🟢 <b>Ajoyib natija!</b> Sizning daromadingiz ({income:,.0f} so'm) xarajatlaringizdan ({expense:,.0f} so'm) ancha ko'p. Siz jami daromadingizning <b>{saving_rate}%</b> qismini tejab qolyapsiz! Bu mablag'ni sarmoya qilish yoki jamg'arma hisobiga o'tkazish haqida o'ylab ko'ring.",
+        "advice_neutral": "🟡 <b>O'rtacha barqarorlik:</b> Sizning daromad va xarajatlaringiz deyarli teng. Siz {top_cat} ga ko'p pul sarflayapsiz ({top_amt:,.0f} so'm). Kutilmagan qiyinchiliklarga uchramaslik uchun daromadingizning kamida 10% qismini tejashga harakat qiling.",
+        "advice_top_cat": "\n💡 <b>Qoshimcha maslahat:</b> {tip}"
     },
     "ru": {
         "welcome": "👋 Привет, {name}! Я ваш финансовый помощник в Узбекистане.\n\nЧтобы начать учет, напишите сумму и на что потратили (например, '10000 хлеб').",
@@ -68,6 +76,7 @@ MESSAGES = {
         "btn_report": "📊 Отчет",
         "btn_limits": "⚙️ Лимиты",
         "btn_balance": "💰 Баланс",
+        "btn_advice": "💡 Совет",
         "btn_help": "❓ Помощь",
         "help_text": "🌟 <b>Hisobchi AI — Ваш финансовый путеводитель</b>\n\nЯ помогаю вам понять, куда уходят ваши деньги, и учу экономить. Вот все возможности бота:\n\n🚀 <b>Что я умею?</b>\n1. <b>Запись расходов</b>: Просто напишите <code>20000 хлеб</code>, и я автоматически отнесу это к категории 'Рынок'.\n2. <b>Учет доходов</b>: Напишите <code>зарплата 10 млн</code>, чтобы обновить баланс.\n3. <b>Конвертация валют</b>: Если напишете <code>50$ одежда</code>, я пересчитаю это в сумы по курсу ЦБ.\n4. <b>Месячные лимиты</b>: Установите лимит на категорию (например, 'Еда') и получайте предупреждения.\n5. <b>Умные отчеты</b>: Анализ расходов за месяц и персональные советы по экономии.\n\n📝 <b>Примеры записи:</b>\n• <code>15000 такси</code> — (Транспорт)\n• <code>2000000 аренда</code> — (Другое)\n• <code>Salary 800$</code> — (Доход)\n• <code>10 euro кофе</code> — (Еда)\n\n📊 <b>Как я помогаю?</b>\n- <b>Экономия</b>: Я разделяю расходы по категориям, чтобы вы видели, куда уходит больше всего денег.\n- <b>Контроль</b>: С помощью лимитов вы избежите лишних трат.\n- <b>Простота</b>: Вам не нужны таблицы — просто отправляйте текст или скоро голосовые сообщения!\n\n💡 <b>Примечание</b>: Команда /start удаляет все данные и начинает учет с нуля.",
         "saved_expense": "✅ Расход сохранен: <b>{amount:,.0f} сум</b> на ({category}).",
@@ -106,7 +115,14 @@ MESSAGES = {
         },
         "not_understood": "Я не понял. Например, попробуйте написать '10000 хлеб' или '10$ обед'.",
         "voice_received": "🎤 Ваше голосовое сообщение получено! (Функция транскрипции будет добавлена скоро). А пока напишите сообщение текстом.",
-        "language_selected": "✅ Язык выбран: Русский 🇷🇺"
+        "language_selected": "✅ Язык выбран: Русский 🇷🇺",
+        "daily_notification": "🕰 <b>Доброе утро!</b>\n\nНе забудьте сегодня записать свои расходы в бота. Ежедневный учет — это самый важный шаг к вашей финансовой свободе! 🚀\n\nНапример: вы можете в любое время написать <code>20000 хлеб</code> или <code>15000 транспорт</code>.",
+        "advice_header": "🤖 <b>Персональный Финансовый Совет</b>\n\n",
+        "advice_no_data": "Пока недостаточно данных. Пожалуйста, добавьте несколько доходов и расходов, чтобы получить совет.",
+        "advice_bad": "🔴 <b>Внимание:</b> Ваши расходы ({expense:,.0f} сум) превысили ваш доход ({income:,.0f} сум). Если так пойдет и дальше, вы можете оказаться в долгах. Пожалуйста, постарайтесь сократить расходы в категории {top_cat} (всего {top_amt:,.0f} сум).",
+        "advice_good": "🟢 <b>Отличный результат!</b> Ваш доход ({income:,.0f} сум) значительно превышает расходы ({expense:,.0f} сум). Вы экономите <b>{saving_rate}%</b> своего дохода! Подумайте об инвестировании этих средств или переводе их на сберегательный счет.",
+        "advice_neutral": "🟡 <b>Средняя стабильность:</b> Ваши доходы и расходы почти равны. Вы тратите много денег на {top_cat} ({top_amt:,.0f} сум). Старайтесь откладывать хотя бы 10% от дохода, чтобы избежать непредвиденных трудностей.",
+        "advice_top_cat": "\n💡 <b>Дополнительный совет:</b> {tip}"
     }
 }
 

@@ -12,7 +12,9 @@ from contextlib import contextmanager
 
 @contextmanager
 def get_db_conn():
-    conn = sqlite3.connect(DB_NAME)
+    conn = sqlite3.connect(DB_NAME, timeout=10.0)
+    # Enable Write-Ahead Logging for better concurrency handling between Web API and Bot
+    conn.execute("PRAGMA journal_mode=WAL;")
     try:
         yield conn
     finally:

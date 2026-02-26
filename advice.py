@@ -115,3 +115,42 @@ def get_saving_tips(user_id, lang="uz"):
     tips.append(get_str("generic_tip_2", lang))
     
     return tips[:5]
+
+def generate_smart_advice(user_id, lang="uz"):
+    incomes = get_transactions(user_id, type='income', period='monthly')
+    expenses = get_transactions(user_id, type='expense', period='monthly')
+    
+    if not incomes and not expenses:
+        return get_str("advice_header", lang) + get_str("advice_no_data", lang)
+        
+    total_income = sum(item[1] for item in incomes)
+    total_expense = sum(item[1] for item in expenses)
+    
+    advice = get_str("advice_header", lang)
+    
+    top_cat = "niamalum"
+    top_amt = 0
+    cultural_tip = None
+    if expenses:
+        sorted_exp = sorted(expenses, key=lambda x: x[1], reverse=True)
+        top_cat, top_amt = sorted_exp[0]
+        cultural_tips = get_str("cultural_tips", lang)
+        cultural_tip = cultural_tips.get(top_cat.lower())
+    
+    if total_expense > total_income:
+        advice += get_str("advice_bad", lang, expense=total_expense, income=total_income, top_cat=top_cat.capitalize(), top_amt=top_amt)
+    else:
+        saving_amount = total_income - total_expense
+        saving_rate = int((saving_amount / total_income) * 100) if total_income > 0 else 0
+        if saving_rate > 20: # Consistently saving more than 20%
+            advice += get_str("advice_good", lang, income=total_income, expense=total_expense, saving_rate=saving_rate)
+        else:
+            advice += get_str("advice_neutral", lang, top_cat=top_cat.capitalize(), top_amt=top_amt)
+            
+    if cultural_tip:
+        advice += "\n" + get_str("advice_top_cat", lang, tip=cultural_tip)
+    elif not expenses:
+        tips = get_saving_tips(user_id, lang)
+        advice += "\n💡 " + tips[0]
+        
+    return advice
